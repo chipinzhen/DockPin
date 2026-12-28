@@ -2,6 +2,14 @@
 # Build in a separate directory. Never change a DockPin.app already in use.
 set -euo pipefail
 cd "$(dirname "$0")"
+signed=""
+if [[ $# == 2 && "$1" == --signed-app ]]; then
+    signed="$2"
+    ./Scripts/sign-release-app.sh --verify "$signed"
+elif [[ $# != 0 || "${GITHUB_ACTIONS:-}" == true ]]; then
+    echo "Usage: ./package.sh [--signed-app path/to/DockPin.app]. Actions requires a signed app." >&2
+    exit 1
+fi
 mkdir -p .build dist
 tools="$PWD/.build/dmg-venv"
 if [[ ! -x "$tools/bin/dmgbuild" ]]; then
@@ -23,14 +31,22 @@ exe="Contents/MacOS/DockPin"
 version="$(plutil -extract CFBundleShortVersionString raw -o - Resources/Info.plist)"
 name="DockPin-$version-AppleSilicon.dmg"
 mkdir -p "$mount"
-./build.sh "$stage"
+if [[ -n "${signed:-}" ]]; then
+    ditto "$signed" "$app"
+else
+    ./build.sh "$stage"
+fi
 swift Scripts/InstallerArt.swift "$stage"
 "$tools/bin/dmgbuild" -s Scripts/dmg-settings.py -D "stage=$stage" "DockPin" "$stage/$name"
 hdiutil verify "$stage/$name" -quiet
 hdiutil attach -nobrowse -readonly -mountpoint "$mount" -quiet "$stage/$name"
 test "$(readlink "$mount/Applications")" = "/Applications"
 test -f "$mount/.DS_Store"
-codesign --verify --deep --strict --all-architectures "$mount/DockPin.app"
+if [[ -n "${signed:-}" ]]; then
+    ./Scripts/sign-release-app.sh --verify "$mount/DockPin.app"
+else
+    codesign --verify --deep --strict --all-architectures "$mount/DockPin.app"
+fi
 test "$(/usr/bin/lipo -archs "$mount/DockPin.app/$exe")" = arm64
 test -x "$mount/DockPin.app/Contents/Frameworks/Sparkle.framework/Autoupdate"
 test -f "$mount/DockPin.app/Contents/Resources/Sparkle-LICENSE.txt"

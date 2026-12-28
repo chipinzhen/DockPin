@@ -16,11 +16,13 @@ Keep the macOS Dock at the bottom of the display you choose. DockPin runs in the
 2. Open the DMG and drag **DockPin** to **Applications**. Eject the disk image.
 3. Open **DockPin** from **Applications**. The app starts unlocked on first launch.
 
-This build uses an ad hoc signature and has not been notarized by Apple. If macOS cannot verify the developer, check the source of the download and review [Apple's guidance on opening apps safely](https://support.apple.com/en-us/102445). Stop if macOS reports malware or a damaged app.
+Starting with 1.4.1, official releases use a dedicated self-signed certificate. Apple has not notarized DockPin. If macOS cannot verify the developer, check the source of the download and review [Apple's guidance on opening apps safely](https://support.apple.com/en-us/102445). Stop if macOS reports malware or a damaged app.
 
 ## Check for updates
 
 Starting with DockPin 1.4, open the menu bar window and click **Check for Updates…** at the bottom. Sparkle checks the signed feed on GitHub Releases and lets you review an available update before installing. DockPin does not schedule background checks or automatic installations. Users of 1.3 and earlier need to install the first update manually.
+
+When upgrading from 1.4 or earlier, macOS may ask you to grant access again because the signing identity changed. Later releases reuse the same certificate so macOS can recognize the app across updates. Permission retention depends on macOS. If the lock stays active, leave your permissions as they are.
 
 To test an unpublished build against a local feed, see [Release instructions](RELEASING.md).
 
@@ -82,6 +84,6 @@ A process launched from Terminal may report different permissions from an app op
 
 ### Create the disk image
 
-Run `./package.sh` on the build Mac. On the first run, the script uses Python 3 to install `dmgbuild` in a virtual environment under `.build/`. The script builds an arm64 app in a temporary directory, signs it locally, and checks the mounted image, app signature, architecture, and language files.
+Run `./package.sh` on the build Mac. On the first run, the script uses Python 3 to install `dmgbuild` in a virtual environment under `.build/`. The script builds an arm64 app in a temporary directory, signs it locally, and checks the mounted image, app signature, architecture, and language files. The default source build uses an ad hoc signature. See [Release instructions](RELEASING.md) for builds signed with the release certificate.
 
 The DMG and SHA-256 checksum go into `dist/`. Packaging leaves the installed application and any existing `dist/DockPin.app` untouched. Macs that install the DMG do not need Python or developer tools.

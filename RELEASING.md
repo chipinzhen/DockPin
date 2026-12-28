@@ -16,20 +16,25 @@ plutil -extract SUPublicEDKey raw Resources/Info.plist
 
 Check the secret name under **Settings → Secrets and variables → Actions → Repository secrets**. Keep write access limited to trusted maintainers. Review changes to workflows and build scripts before tagging. Restrict who can push release tags. A workflow with access to the private key can sign updates.
 
-Sparkle signs the feed and the DMG. The macOS app still has an ad hoc code signature. Gatekeeper and device control approval remain separate. A future Developer ID build will need Apple code signing and notarization before the final disk image is signed for Sparkle.
+Sparkle signs the feed and the DMG. Starting with 1.4.1, DockPin also uses a dedicated self-signed macOS identity. Keep the bundle identifier and certificate stable across releases. A self-signed certificate does not establish Apple Developer ID trust or guarantee that macOS will retain permissions.
+
+The Actions repository secrets `DOCKPIN_SIGNING_P12` and `DOCKPIN_SIGNING_PASSWORD` hold the base64-encoded, password-protected PKCS#12 identity and its password. Export only the DockPin identity. The signing step imports it into a temporary keychain and deletes the keychain before packaging. The workflow checks the certificate against the public fingerprints in `Scripts/sign-release-app.sh` before and after creating the DMG. Missing credentials or a different identity stop the release. No changes to system trust are required.
 
 ## Local checks
 
-On the signing Mac, run these commands without publishing or installing anything.
+On the signing Mac, with the release identity and Sparkle key in the login keychain, run these commands without publishing or installing anything.
 
 ```sh
 swift test
-./package.sh
+stage="$(mktemp -d)"
+./build.sh "$stage"
+./Scripts/sign-release-app.sh "$stage/DockPin.app"
+./package.sh --signed-app "$stage/DockPin.app"
 ./Scripts/sign-update.sh
 python3 Scripts/test-updates.py
 ```
 
-The signing script uses the dedicated Keychain account locally. It stages one DMG and its plain-text release notes, generates the signed appcast, and verifies both signatures. The test runs the bundled Sparkle framework in a temporary host against a loopback server. It checks an older build, the current build, and a modified feed. It never installs an update.
+The Sparkle signing script uses the dedicated Keychain account locally. It stages one DMG and its plain-text release notes, generates the signed appcast, and verifies both signatures. The test runs the bundled Sparkle framework in a temporary host against a loopback server. It checks an older build, the current build, and a modified feed. It never installs an update.
 
 ## Publish a stable release
 

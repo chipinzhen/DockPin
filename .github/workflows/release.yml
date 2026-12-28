@@ -48,11 +48,20 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Test and package for Apple silicon
+      - name: Test and build for Apple silicon
         run: |
           swift package resolve
           swift test
-          ./package.sh
+          ./build.sh "$RUNNER_TEMP/DockPin"
+
+      - name: Sign DockPin with the release certificate
+        env:
+          DOCKPIN_SIGNING_P12: ${{ secrets.DOCKPIN_SIGNING_P12 }}
+          DOCKPIN_SIGNING_PASSWORD: ${{ secrets.DOCKPIN_SIGNING_PASSWORD }}
+        run: ./Scripts/sign-release-app.sh "$RUNNER_TEMP/DockPin/DockPin.app"
+
+      - name: Package and verify the signed app on the disk image
+        run: ./package.sh --signed-app "$RUNNER_TEMP/DockPin/DockPin.app"
 
       - name: Sign and verify the DMG and appcast
         env:
