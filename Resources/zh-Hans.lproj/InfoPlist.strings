@@ -1,0 +1,2 @@
+"NSAppleEventsUsageDescription" = "仅在你更改程序坞边缘时，通过 System Events 设为左侧、底部或右侧。";
+"NSAccessibilityUsageDescription" = "将程序坞移到你选择的屏幕，并防止鼠标误触其他屏幕底边时切换程序坞。";

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>local.personal.DockPin</string>
+    <key>CFBundleExecutable</key>
+    <string>DockPin</string>
+    <key>CFBundleName</key>
+    <string>DockPin</string>
+    <key>CFBundleDisplayName</key>
+    <string>DockPin</string>
+    <key>CFBundleIconFile</key>
+    <string>DockPin.icns</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.2</string>
+    <key>CFBundleVersion</key>
+    <string>3</string>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>en</string>
+        <string>zh-Hans</string>
+        <string>zh-Hant</string>
+        <string>ja</string>
+    </array>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>DockPin uses System Events to change the Dock edge only when you request it.</string>
+    <key>NSAccessibilityUsageDescription</key>
+    <string>Move the Dock to the selected display and prevent it from jumping to another display.</string>
+</dict>
+</plist>

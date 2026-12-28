@@ -1,0 +1,2 @@
+"NSAppleEventsUsageDescription" = "僅在你變更 Dock 位置時，透過 System Events 調整螢幕邊緣。";
+"NSAccessibilityUsageDescription" = "將 Dock 移到所選螢幕，並防止滑鼠誤觸其他螢幕底邊時切換 Dock。";

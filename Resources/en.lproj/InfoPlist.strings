@@ -1,0 +1,2 @@
+"NSAppleEventsUsageDescription" = "DockPin uses System Events to change the Dock edge only when you request it.";
+"NSAccessibilityUsageDescription" = "Move the Dock to the selected display and prevent it from jumping to another display.";

@@ -1,0 +1,2 @@
+"NSAppleEventsUsageDescription" = "Dock の位置を変更するときだけ System Events を使用します。";
+"NSAccessibilityUsageDescription" = "Dock を選んだ画面に移動し、別の画面に誤って移るのを防ぎます。";
