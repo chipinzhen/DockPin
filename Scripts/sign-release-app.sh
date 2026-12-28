@@ -35,7 +35,6 @@ cleanup() {
 trap cleanup EXIT
 
 if [[ "$verify" == false ]]; then
-    sign=(/usr/bin/codesign --force --sign "$identity" --timestamp=none)
     if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
         p12="$DOCKPIN_SIGNING_P12"
         password="$DOCKPIN_SIGNING_PASSWORD"
@@ -43,17 +42,32 @@ if [[ "$verify" == false ]]; then
         printf '%s' "$p12" | /usr/bin/base64 -D > "$work/release.p12"
         unset p12
         lock="$(/usr/bin/openssl rand -hex 32)"
+        echo "Preparing a temporary signing keychain."
+        search=()
+        while IFS= read -r path; do
+            search+=("$path")
+        done < <(/usr/bin/security list-keychains -d user | sed -n 's/^ *"\(.*\)" *$/\1/p')
         /usr/bin/security create-keychain -p "$lock" "$keychain"
+        /usr/bin/security set-keychain-settings -lut 900 "$keychain"
         /usr/bin/security unlock-keychain -p "$lock" "$keychain"
+        # Keep the login keychain available and make this identity discoverable
+        # to both codesign and the keychain services it uses on hosted runners.
+        /usr/bin/security list-keychains -d user -s "$keychain" "${search[@]}"
+        echo "Importing the encrypted release identity."
         /usr/bin/security import "$work/release.p12" -f pkcs12 -k "$keychain" \
             -P "$password" -T /usr/bin/codesign
         unset password
-        /usr/bin/security set-key-partition-list -S apple-tool:,apple:,codesign: \
-            -s -k "$lock" "$keychain" >/dev/null
+        if ! /usr/bin/security find-identity -p codesigning "$keychain" | grep -iF "$identity" >/dev/null; then
+            echo "The release identity was not imported into the temporary keychain." >&2
+            exit 1
+        fi
+        echo "Configuring codesign access to the imported key."
+        /usr/bin/security set-key-partition-list -S apple-tool:,apple: \
+            -k "$lock" "$keychain" >/dev/null
         unset lock
-        sign+=(--keychain "$keychain")
     fi
-    "${sign[@]}" "$app"
+    echo "Signing the DockPin app."
+    /usr/bin/codesign --force --sign "$identity" --timestamp=none "$app"
 fi
 
 /usr/bin/codesign --verify --deep --strict --all-architectures -R "=$requirement" "$app"
