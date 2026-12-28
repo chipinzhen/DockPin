@@ -37,7 +37,8 @@ final class DockPinApp: NSObject, NSApplicationDelegate {
         model = DockModel(desktop: .read(), saved: UserDefaults.standard.string(forKey: DockModel.key))
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.button?.target = self
-        item.button?.action = #selector(toggleWindow)
+        item.button?.action = #selector(openFromStatusItem(_:))
+        item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
         item.button?.image = NSImage(systemSymbolName: "dock.rectangle", accessibilityDescription: "DockPin")
             ?? NSImage(systemSymbolName: "display", accessibilityDescription: "DockPin")
         item.button?.image?.isTemplate = true
@@ -74,14 +75,28 @@ final class DockPinApp: NSObject, NSApplicationDelegate {
         return true
     }
 
-    @objc private func toggleWindow() {
-        if window.isKeyWindow { window.close() } else { showWindow() }
+    @objc private func openFromStatusItem(_ sender: NSStatusBarButton) {
+        // The menu bar can appear on a different display than the button's window.
+        let click = NSEvent.mouseLocation
+        let screen = NSScreen.screens.first { PanelPlacement.contains(click, in: $0.frame) }
+            ?? sender.window?.screen ?? NSScreen.main
+        if let screen {
+            if window.isVisible && !window.isOnActiveSpace { window.orderOut(nil) }
+            let origin = PanelPlacement.origin(for: window.frame.size, at: click.x,
+                                               visibleFrame: screen.visibleFrame,
+                                               menuBarBottom: screen.frame.maxY - NSStatusBar.system.thickness)
+            window.setFrameOrigin(origin)
+        }
+        showWindow()
     }
 
     private func showWindow() {
         displaysChanged()
-        window.makeKeyAndOrderFront(nil)
+        if NSApp.isHidden { NSApp.unhide(nil) }
         NSApp.activate()
+        window.makeKeyAndOrderFront(nil)
+        // Activation can be deferred while macOS is handling a menu bar click.
+        window.orderFrontRegardless()
     }
 
     @objc private func displaysChanged() {

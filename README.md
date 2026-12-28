@@ -2,7 +2,7 @@
 
 Keep the macOS Dock at the bottom of the display you choose. DockPin runs in the menu bar and leaves your primary display, screen arrangement, and login items unchanged.
 
-**[Download DockPin 1.2 for Apple silicon](https://github.com/chipinzhen/DockPin/releases/download/v1.2/DockPin-1.2-AppleSilicon.dmg)** · [Release notes and checksum](https://github.com/chipinzhen/DockPin/releases/tag/v1.2)
+**[Download DockPin 1.2.1 for Apple silicon](https://github.com/chipinzhen/DockPin/releases/download/v1.2.1/DockPin-1.2.1-AppleSilicon.dmg)** · [Release notes and checksum](https://github.com/chipinzhen/DockPin/releases/tag/v1.2.1)
 
 ## Requirements
 
@@ -12,7 +12,7 @@ Keep the macOS Dock at the bottom of the display you choose. DockPin runs in the
 
 ## Install
 
-1. Download the disk image above. To check the download, save the matching `.sha256` file in the same folder and run `shasum -a 256 -c DockPin-1.2-AppleSilicon.dmg.sha256` from that folder.
+1. Download the disk image above. To check the download, save the matching `.sha256` file in the same folder and run `shasum -a 256 -c DockPin-1.2.1-AppleSilicon.dmg.sha256` from that folder.
 2. Open the DMG and drag **DockPin** to **Applications**. Eject the disk image.
 3. Open **DockPin** from **Applications**. The app starts unlocked on first launch.
 
@@ -22,7 +22,9 @@ This build uses an ad hoc signature and has not been notarized by Apple. If macO
 
 1. Pause any other app that manages the Dock. Select a screen in the preview or choose it from **Target display**. The outline and miniature Dock show your selection. The text above the preview shows the current position.
 2. Select **Bottom**, then click **Open Permission Settings** if prompted. In **Privacy & Security**, enable DockPin under **Device Control and Data Access** or **Accessibility**, depending on your macOS version. If the app is missing, use the plus button to add it from **Applications**.
-3. Click **Lock to This Display** and keep the pointer still for a moment. When the status reads **Locked**, you can close the window. Click the menu bar icon to reopen it.
+3. Click **Lock to This Display** and keep the pointer still for a moment. When the status reads **Locked**, you can close the window.
+
+Click the DockPin menu bar icon on either display to bring the window to the front on that display. Clicking again keeps it open. Moving the window leaves the Dock on your selected display.
 
 To switch displays, select another screen and click **Switch to This Display**. Click **Unlock** to clear the saved target. Hold **Option** to reach the bottom edge of another display temporarily, for example to use a Hot Corner.
 
