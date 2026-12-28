@@ -17,11 +17,21 @@ let testingPaths: [LinkerSetting] = FileManager.default.fileExists(atPath: devel
 let package = Package(
     name: "DockPin",
     platforms: [.macOS(.v14)],
+    dependencies: [
+        .package(url: "https://github.com/sparkle-project/Sparkle.git", exact: "2.11.1")
+    ],
     targets: [
         .target(name: "DockLogic"),
-        .executableTarget(name: "DockPin", dependencies: ["DockLogic"]),
+        .executableTarget(name: "DockPin", dependencies: [
+            "DockLogic", .product(name: "Sparkle", package: "Sparkle")
+        ], linkerSettings: [
+            .unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])
+        ]),
         .testTarget(name: "DockPinTests", dependencies: ["DockPin", "DockLogic"],
-                    swiftSettings: testingPlugin, linkerSettings: testingPaths),
+                    swiftSettings: testingPlugin, linkerSettings: testingPaths + [
+                        // SwiftPM places Sparkle next to the .xctest bundle.
+                        .unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@loader_path/../../.."])
+                    ]),
         .testTarget(name: "DockLogicTests", dependencies: ["DockLogic"],
                     swiftSettings: testingPlugin, linkerSettings: testingPaths)
     ]

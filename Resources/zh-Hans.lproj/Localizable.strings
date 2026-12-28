@@ -22,6 +22,7 @@
 "conflict" = "其他工具可能也在控制程序坞，请先暂停或退出它们。";
 "unlock" = "解除锁定";
 "settings" = "桌面与程序坞设置";
+"checkForUpdates" = "检查更新…";
 "quit" = "退出 DockPin";
 "adjusting" = "正在调整位置…";
 "moving" = "正在移动程序坞…";

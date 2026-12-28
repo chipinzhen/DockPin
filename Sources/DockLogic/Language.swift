@@ -4,7 +4,7 @@ public enum Message: String, CaseIterable, Sendable {
     case language, languageName, system, title, unlocked, paused, locked
     case pending, current, unknown, target, edge, left
     case bottom, right, primary, primaryName, selectDisplay, bottomOf
-    case noneFound, managed, conflict, unlock, settings, quit
+    case noneFound, managed, conflict, unlock, settings, checkForUpdates, quit
     case adjusting, moving, moveEdge, atEdge, grant, oneDisplay
     case openSettings, arrange, retry, pinned, restore, lock
     case switchTo, select, sides, returnBottom, disconnected, tapFailed

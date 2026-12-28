@@ -15,9 +15,9 @@
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.3</string>
+    <string>1.4</string>
     <key>CFBundleVersion</key>
-    <string>5</string>
+    <string>6</string>
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleLocalizations</key>
@@ -38,5 +38,21 @@
     <string>DockPin uses System Events to change the Dock edge only when you request it.</string>
     <key>NSAccessibilityUsageDescription</key>
     <string>Move the Dock to the selected display and prevent it from jumping to another display.</string>
+    <key>SUAllowsAutomaticUpdates</key>
+    <false/>
+    <key>SUAllowsPackageUpdates</key>
+    <false/>
+    <key>SUEnableAutomaticChecks</key>
+    <false/>
+    <key>SUFeedURL</key>
+    <string>https://github.com/chipinzhen/DockPin/releases/latest/download/appcast.xml</string>
+    <key>SUPublicEDKey</key>
+    <string>HOzqnW0YmoZXkec2wz2PrajlTCyDsXuFRrPChyD1sEc=</string>
+    <key>SURequireFeedBundleIdentifier</key>
+    <true/>
+    <key>SURequireSignedFeed</key>
+    <true/>
+    <key>SUVerifyUpdateBeforeExtraction</key>
+    <true/>
 </dict>
 </plist>

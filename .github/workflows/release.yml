@@ -1,0 +1,73 @@
+name: Release DockPin
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dockpin-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'chipinzhen/DockPin' && (github.event_name == 'push' || github.ref == 'refs/heads/main')
+    runs-on: macos-15
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate the tag and increasing build number
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          git merge-base --is-ancestor HEAD origin/main
+          version="$(plutil -extract CFBundleShortVersionString raw -o - Resources/Info.plist)"
+          build="$(plutil -extract CFBundleVersion raw -o - Resources/Info.plist)"
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ || ( "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ) ]]; then
+            echo "Release tag must match the version in Resources/Info.plist." >&2
+            exit 1
+          fi
+          test -s "ReleaseNotes/$version.txt"
+          latest="$(gh release view --json tagName --jq '.tagName')"
+          previous="$(git show "refs/tags/$latest:Resources/Info.plist" | plutil -extract CFBundleVersion raw -o - -)"
+          test "$build" -gt "$previous"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+
+      - name: Test and package for Apple silicon
+        run: |
+          swift package resolve
+          swift test
+          ./package.sh
+
+      - name: Sign and verify the DMG and appcast
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: ./Scripts/sign-update.sh
+
+      - name: Check Sparkle against the signed feed on loopback
+        run: python3 Scripts/test-updates.py
+
+      - name: Publish the complete release
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dmg="dist/DockPin-$VERSION-AppleSilicon.dmg"
+          gh release create "$GITHUB_REF_NAME" "$dmg" "$dmg.sha256" dist/appcast.xml \
+            --verify-tag --latest --title "DockPin $VERSION for Apple silicon" \
+            --notes-file "ReleaseNotes/$VERSION.txt"

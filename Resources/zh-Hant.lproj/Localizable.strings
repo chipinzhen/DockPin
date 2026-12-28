@@ -22,6 +22,7 @@
 "conflict" = "其他工具可能也在控制 Dock，請先暫停或結束這些工具。";
 "unlock" = "解除鎖定";
 "settings" = "桌面與 Dock 設定";
+"checkForUpdates" = "檢查更新…";
 "quit" = "結束 DockPin";
 "adjusting" = "正在調整位置…";
 "moving" = "正在移動 Dock…";

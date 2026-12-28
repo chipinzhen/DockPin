@@ -22,6 +22,7 @@
 "conflict" = "Another app may be controlling the Dock. Pause or quit it to avoid conflicts.";
 "unlock" = "Unlock";
 "settings" = "Desktop & Dock";
+"checkForUpdates" = "Check for Updates…";
 "quit" = "Quit DockPin";
 "adjusting" = "Changing position…";
 "moving" = "Moving Dock…";

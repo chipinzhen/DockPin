@@ -45,7 +45,7 @@ final class DockPinApp: NSObject, NSApplicationDelegate {
 
         // Give AppKit ownership of the fixed panel size. Reciprocal hosting and
         // window minimum sizes can trigger a layout feedback loop on macOS 27.
-        let host = NSHostingView(rootView: DockPanel(model: model))
+        let host = NSHostingView(rootView: DockPanel(model: model, updates: UpdateChecker()))
         let contentSize = host.fittingSize
         host.sizingOptions = []
         window = NSWindow(contentRect: CGRect(origin: .zero, size: contentSize),
@@ -126,7 +126,8 @@ final class DockPinApp: NSObject, NSApplicationDelegate {
     #if DEBUG
     private static func preview() {
         let model = DockModel(desktop: .read())
-        let host = NSHostingView(rootView: DockPanel(model: model).background(Color(nsColor: .windowBackgroundColor)))
+        let host = NSHostingView(rootView: DockPanel(model: model, updates: UpdateChecker())
+            .background(Color(nsColor: .windowBackgroundColor)))
         let window = NSWindow(contentRect: CGRect(origin: .zero, size: host.fittingSize),
                               styleMask: [.borderless], backing: .buffered, defer: false)
         window.contentView = host

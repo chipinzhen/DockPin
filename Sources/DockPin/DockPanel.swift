@@ -3,6 +3,7 @@ import DockLogic
 
 struct DockPanel: View {
     @ObservedObject var model: DockModel
+    @ObservedObject var updates: UpdateChecker
     @Environment(\.colorScheme) private var scheme
 
     private var colors: PanelColors { scheme == .dark ? model.accents.dark : model.accents.light }
@@ -84,6 +85,11 @@ struct DockPanel: View {
                 Button { Desktop.openSettings() } label: {
                     Label(strings(.settings), systemImage: "gearshape")
                 }
+                Spacer()
+                Button(action: updates.check) {
+                    Label(strings(.checkForUpdates), systemImage: "arrow.triangle.2.circlepath")
+                }
+                .disabled(!updates.canCheck)
                 Spacer()
                 Button(strings(.quit)) { NSApp.terminate(nil) }
                     .keyboardShortcut("q", modifiers: .command)

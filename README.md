@@ -2,7 +2,7 @@
 
 Keep the macOS Dock at the bottom of the display you choose. DockPin runs in the menu bar and leaves your primary display, screen arrangement, and login items unchanged.
 
-**[Download DockPin 1.3 for Apple silicon](https://github.com/chipinzhen/DockPin/releases/download/v1.3/DockPin-1.3-AppleSilicon.dmg)** · [Release notes and checksum](https://github.com/chipinzhen/DockPin/releases/tag/v1.3)
+**[Download the latest DockPin release for Apple silicon](https://github.com/chipinzhen/DockPin/releases/latest)** · [All releases](https://github.com/chipinzhen/DockPin/releases)
 
 ## Requirements
 
@@ -12,11 +12,17 @@ Keep the macOS Dock at the bottom of the display you choose. DockPin runs in the
 
 ## Install
 
-1. Download the disk image above. To check the download, save the matching `.sha256` file in the same folder and run `shasum -a 256 -c DockPin-1.3-AppleSilicon.dmg.sha256` from that folder.
+1. Download the `.dmg` file under **Assets**. To verify the download, save its matching `.sha256` file in the same folder and run `shasum -a 256 -c <checksum-filename>` with the actual checksum filename.
 2. Open the DMG and drag **DockPin** to **Applications**. Eject the disk image.
 3. Open **DockPin** from **Applications**. The app starts unlocked on first launch.
 
 This build uses an ad hoc signature and has not been notarized by Apple. If macOS cannot verify the developer, check the source of the download and review [Apple's guidance on opening apps safely](https://support.apple.com/en-us/102445). Stop if macOS reports malware or a damaged app.
+
+## Check for updates
+
+Starting with DockPin 1.4, open the menu bar window and click **Check for Updates…** at the bottom. Sparkle checks the signed feed on GitHub Releases and lets you review an available update before installing. DockPin does not schedule background checks or automatic installations. Users of 1.3 and earlier need to install the first update manually.
+
+To test an unpublished build against a local feed, see [Release instructions](RELEASING.md).
 
 ## Pin the Dock
 
@@ -54,11 +60,11 @@ DockPin remembers the target display by its system identifier. It compares each 
 
 While locked, a [Core Graphics event tap](https://developer.apple.com/documentation/coregraphics/quartz-event-services) keeps the pointer out of the bottom two points of other displays where the Dock could appear. It preserves paths between stacked displays and ignores clicks, drags, scrolling, and keyboard events.
 
-Moving the Dock briefly moves the pointer toward the selected edge. If the Dock drifts, DockPin waits for two matching observations and an idle pointer before trying one automatic correction. It never restarts the Dock, records pointer history, captures the screen, or sends network requests. You can revoke its device control permission in System Settings at any time.
+Moving the Dock briefly moves the pointer toward the selected edge. If the Dock drifts, DockPin waits for two matching observations and an idle pointer before trying one automatic correction. The lock works offline and never restarts the Dock, records pointer history, or captures the screen. The updater contacts GitHub when you request a check or download. You can revoke the device control permission in System Settings at any time.
 
 ## Build from source
 
-Install the Apple Command Line Tools with Swift 6. The app has no third-party runtime dependencies. From the repository root, run the tests and build the app.
+Install the Apple Command Line Tools with Swift 6. Swift Package Manager fetches [Sparkle 2](https://sparkle-project.org/), and the build script embeds the framework and helpers in the app. From the repository root, run the tests and build the app.
 
 ```sh
 swift test

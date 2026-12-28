@@ -30,8 +30,10 @@ hdiutil verify "$stage/$name" -quiet
 hdiutil attach -nobrowse -readonly -mountpoint "$mount" -quiet "$stage/$name"
 test "$(readlink "$mount/Applications")" = "/Applications"
 test -f "$mount/.DS_Store"
-codesign --verify --strict --all-architectures "$mount/DockPin.app"
+codesign --verify --deep --strict --all-architectures "$mount/DockPin.app"
 test "$(/usr/bin/lipo -archs "$mount/DockPin.app/$exe")" = arm64
+test -x "$mount/DockPin.app/Contents/Frameworks/Sparkle.framework/Autoupdate"
+test -f "$mount/DockPin.app/Contents/Resources/Sparkle-LICENSE.txt"
 for directory in Resources/*.lproj; do
     for file in Localizable.strings InfoPlist.strings; do
         cmp "$directory/$file" "$mount/DockPin.app/Contents/$directory/$file"

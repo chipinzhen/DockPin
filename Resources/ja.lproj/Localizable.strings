@@ -22,6 +22,7 @@
 "conflict" = "Dock を操作するほかのアプリがあれば、一時停止するか終了してください。";
 "unlock" = "固定を解除";
 "settings" = "デスクトップと Dock";
+"checkForUpdates" = "アップデートを確認…";
 "quit" = "DockPin を終了";
 "adjusting" = "位置を変更中…";
 "moving" = "Dock を移動中…";
