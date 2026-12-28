@@ -36,8 +36,27 @@ private let resources = URL(fileURLWithPath: #filePath).deletingLastPathComponen
     #expect(AppLanguage.system.resolve(preferences: ["zh-Hant-HK"]) == .traditional)
     #expect(AppLanguage.system.resolve(preferences: ["zh-Hans-CN"]) == .simplified)
     #expect(AppLanguage.system.resolve(preferences: ["ja-JP"]) == .japanese)
+    #expect(AppLanguage.system.resolve(preferences: ["ko-KR"]) == .korean)
+    #expect(AppLanguage.korean.resolve(preferences: ["en-US"]) == .korean)
     #expect(AppLanguage.system.resolve(preferences: ["en-HK"]) == .english)
     #expect(AppLanguage.english.resolve(preferences: ["ja-JP"]) == .english)
+}
+
+@Test func appDeclaresEveryLanguageAndLocalizesPermissionPrompts() throws {
+    let data = try Data(contentsOf: resources.appendingPathComponent("Info.plist"))
+    let plist = try PropertyListSerialization.propertyList(from: data, format: nil)
+    let info = try #require(plist as? [String: Any])
+    let declared = try #require(info["CFBundleLocalizations"] as? [String])
+    let languages = AppLanguage.allCases.filter { $0 != .system }.map(\.rawValue)
+    #expect(Set(declared) == Set(languages))
+    for language in languages {
+        let url = resources.appendingPathComponent(language + ".lproj/InfoPlist.strings")
+        let prompts = try PropertyListDecoder().decode([String: String].self, from: Data(contentsOf: url))
+        for key in ["NSAccessibilityUsageDescription", "NSAppleEventsUsageDescription"] {
+            let prompt = try #require(prompts[key])
+            #expect(!prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        }
+    }
 }
 
 @Test func languagePersistsSeparatelyFromDisplay() throws {

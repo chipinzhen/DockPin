@@ -2,7 +2,7 @@
 
 Keep the macOS Dock at the bottom of the display you choose. DockPin runs in the menu bar and leaves your primary display, screen arrangement, and login items unchanged.
 
-**[Download DockPin 1.2.1 for Apple silicon](https://github.com/chipinzhen/DockPin/releases/download/v1.2.1/DockPin-1.2.1-AppleSilicon.dmg)** · [Release notes and checksum](https://github.com/chipinzhen/DockPin/releases/tag/v1.2.1)
+**[Download DockPin 1.3 for Apple silicon](https://github.com/chipinzhen/DockPin/releases/download/v1.3/DockPin-1.3-AppleSilicon.dmg)** · [Release notes and checksum](https://github.com/chipinzhen/DockPin/releases/tag/v1.3)
 
 ## Requirements
 
@@ -12,7 +12,7 @@ Keep the macOS Dock at the bottom of the display you choose. DockPin runs in the
 
 ## Install
 
-1. Download the disk image above. To check the download, save the matching `.sha256` file in the same folder and run `shasum -a 256 -c DockPin-1.2.1-AppleSilicon.dmg.sha256` from that folder.
+1. Download the disk image above. To check the download, save the matching `.sha256` file in the same folder and run `shasum -a 256 -c DockPin-1.3-AppleSilicon.dmg.sha256` from that folder.
 2. Open the DMG and drag **DockPin** to **Applications**. Eject the disk image.
 3. Open **DockPin** from **Applications**. The app starts unlocked on first launch.
 
@@ -46,7 +46,7 @@ Each Mac stores its own display selection and permissions.
 
 DockPin follows the system appearance and accent color. The display preview, selection outline, edge controls, and main button update without restarting.
 
-Use the **Language** menu beside the globe to choose **System Default**, English, Simplified Chinese, Traditional Chinese, or Japanese. The panel updates immediately and remembers your choice. macOS controls the language of system permission dialogs.
+Use the **Language** menu beside the globe to choose **System Default**, English, Simplified Chinese, Traditional Chinese, Japanese, or Korean. The panel updates immediately and remembers your choice. macOS controls the language of system permission dialogs.
 
 ## How it works
 

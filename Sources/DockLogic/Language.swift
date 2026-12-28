@@ -19,6 +19,7 @@ public enum AppLanguage: String, CaseIterable, Sendable {
     case simplified = "zh-Hans"
     case traditional = "zh-Hant"
     case japanese = "ja"
+    case korean = "ko"
 
     public static let key = "interfaceLanguage"
 

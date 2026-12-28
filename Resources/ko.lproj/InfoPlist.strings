@@ -1,0 +1,2 @@
+"NSAppleEventsUsageDescription" = "DockPin은 사용자가 Dock 위치 변경을 요청할 때만 System Events를 사용합니다.";
+"NSAccessibilityUsageDescription" = "Dock을 선택한 디스플레이로 옮기고 다른 디스플레이로 이동하지 않도록 고정합니다.";
